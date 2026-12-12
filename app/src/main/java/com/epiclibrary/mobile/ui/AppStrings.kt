@@ -256,7 +256,7 @@ object AppStrings {
         "genre_sandbox" to "Sandbox",
         "genre_stealth" to "Gizlilik",
         "genre_soulslike" to "Soulslike",
-        "genre_other" to "Diğer"
+        "genre_other" to "Oyun"
     )
 
     private val de = mapOf(

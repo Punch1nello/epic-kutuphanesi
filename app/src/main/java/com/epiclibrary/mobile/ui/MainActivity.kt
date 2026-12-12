@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.os.Message
+import android.view.MotionEvent
 import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
@@ -47,6 +48,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -537,7 +540,6 @@ private fun HomeScreen(
     val storeLoading = remember { mutableStateOf(true) }
     val storeError = remember { mutableStateOf(false) }
     val storeCanGoBack = remember { mutableStateOf(false) }
-    val storeCanGoForward = remember { mutableStateOf(false) }
     val storeCurrentUrl = remember { mutableStateOf(STORE_HOME_URL) }
     var storePopupWebView by remember { mutableStateOf<WebView?>(null) }
 
@@ -554,10 +556,9 @@ private fun HomeScreen(
             context = context,
             onLoading = { storeLoading.value = it },
             onError = { storeError.value = it },
-            onNavigationChanged = { url, canGoBack, canGoForward ->
+            onNavigationChanged = { url, canGoBack, _ ->
                 if (!url.isNullOrBlank()) storeCurrentUrl.value = url
                 storeCanGoBack.value = canGoBack
-                storeCanGoForward.value = canGoForward
             },
             onPopupRequested = { popup ->
                 if (storePopupWebView != null) false
@@ -651,6 +652,38 @@ private fun HomeScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                     }
+                    if (selectedPage == AppPage.STORE) {
+                        IconButton(
+                            onClick = { storeWebView.reload() },
+                            modifier = Modifier.semantics {
+                                contentDescription = AppStrings.text(language, "store_reload")
+                            }
+                        ) {
+                            val refreshColor = MaterialTheme.colorScheme.primary
+                            Canvas(Modifier.size(22.dp)) {
+                                val strokeWidth = 2.dp.toPx()
+                                drawArc(
+                                    color = refreshColor,
+                                    startAngle = 42f,
+                                    sweepAngle = 290f,
+                                    useCenter = false,
+                                    topLeft = androidx.compose.ui.geometry.Offset(strokeWidth, strokeWidth),
+                                    size = androidx.compose.ui.geometry.Size(
+                                        size.width - strokeWidth * 2,
+                                        size.height - strokeWidth * 2
+                                    ),
+                                    style = Stroke(width = strokeWidth, cap = StrokeCap.Round)
+                                )
+                                val arrowHead = Path().apply {
+                                    moveTo(size.width * 0.70f, size.height * 0.08f)
+                                    lineTo(size.width * 0.96f, size.height * 0.13f)
+                                    lineTo(size.width * 0.81f, size.height * 0.36f)
+                                    close()
+                                }
+                                drawPath(arrowHead, refreshColor)
+                            }
+                        }
+                    }
                     if (isRefreshing) {
                         CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                     }
@@ -692,12 +725,6 @@ private fun HomeScreen(
                     loading = storeLoading.value,
                     failed = storeError.value,
                     language = language,
-                    canGoBack = storeCanGoBack.value,
-                    canGoForward = storeCanGoForward.value,
-                    onBack = { if (storeWebView.canGoBack()) storeWebView.goBack() },
-                    onForward = { if (storeWebView.canGoForward()) storeWebView.goForward() },
-                    onHome = { storeWebView.loadUrl(STORE_HOME_URL) },
-                    onReload = { storeWebView.reload() },
                     onRetry = {
                         if (storeWebView.url.isNullOrBlank()) storeWebView.loadUrl(STORE_HOME_URL)
                         else storeWebView.reload()
@@ -1041,28 +1068,12 @@ private fun StorePage(
     loading: Boolean,
     failed: Boolean,
     language: AppLanguage,
-    canGoBack: Boolean,
-    canGoForward: Boolean,
-    onBack: () -> Unit,
-    onForward: () -> Unit,
-    onHome: () -> Unit,
-    onReload: () -> Unit,
     onRetry: () -> Unit
 ) {
     Column(Modifier.fillMaxSize().background(Color(0xFFF4F5FA))) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
-            TextButton(onClick = onBack, enabled = canGoBack) { Text("‹") }
-            TextButton(onClick = onForward, enabled = canGoForward) { Text("›") }
-            TextButton(onClick = onHome) { Text(AppStrings.text(language, "store_home")) }
-            TextButton(onClick = onReload) { Text(AppStrings.text(language, "store_reload")) }
-        }
         if (loading) LinearProgressIndicator(Modifier.fillMaxWidth().height(3.dp))
         AndroidView(
-            modifier = Modifier.fillMaxSize().weight(1f),
+            modifier = Modifier.weight(1f).fillMaxWidth(),
             factory = { webView },
             update = { }
         )
@@ -1140,6 +1151,17 @@ private fun createStoreWebView(
         settings.textZoom = 100
         settings.setSupportZoom(false)
         settings.setSupportMultipleWindows(!isPopup)
+        isVerticalScrollBarEnabled = true
+        overScrollMode = android.view.View.OVER_SCROLL_IF_CONTENT_SCROLLS
+        setOnTouchListener { view, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE ->
+                    view.parent?.requestDisallowInterceptTouchEvent(true)
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                    view.parent?.requestDisallowInterceptTouchEvent(false)
+            }
+            false
+        }
         CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
         webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean =
