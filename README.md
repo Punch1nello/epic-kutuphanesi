@@ -3,6 +3,10 @@
 </p>
 
 <h1 align="center">EpicLibrary</h1>
+<p align="center">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="EpicLibrary Android uygulama simgesi" width="144">
+</p>
+<p align="center"><strong>Hakkında:</strong> Epic Games hesabındaki kütüphane ve mağazayı Android ve iOS'ta görüntüleyen mobil uygulama.</p>
 <p align="center">Epic Games kütüphaneni ve mağazanı Android'de; eşlik eden yerel uygulamayla iOS'ta görüntüle.</p>
 
 <p align="center">
