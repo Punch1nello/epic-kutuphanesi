@@ -1,36 +1,84 @@
-# Epic Kütüphanesi — v1.0.0
+<p align="center">
+  <img src="docs/assets/epic-library-banner.svg" alt="EpicLibrary" width="100%">
+</p>
 
-Kotlin ve Jetpack Compose ile Epic Games hesabındaki kütüphaneyi görüntüleyen Android uygulaması.
+<h1 align="center">EpicLibrary</h1>
+<p align="center">Epic Games kütüphaneni ve mağazanı Android'de; eşlik eden yerel uygulamayla iOS'ta görüntüle.</p>
 
-## Özellikler
+<p align="center">
+  <a href="https://github.com/Punch1nello/epic-kutuphanesi/releases/latest">Android APK'yı indir</a>
+  · Android + iOS kaynak kodu
+  · Türkçe / English / Deutsch / Español / Русский
+</p>
 
-- Mağaza, Kütüphane ve Ayarlar arasında animasyonlu geçiş.
-- Üst başlıklar Android durum çubuğunun altına yerleşir ve saat/bildirim alanıyla çakışmaz.
-- Uygulama simgesi farklı launcher biçimlerine uyumlu olacak şekilde uyarlanabilir simge olarak tanımlanmıştır.
-- Mağaza sekmesine yeniden dokunmak mağazanın ana sayfasını en üste açar; başka sekmeye geçiş mağaza sayfasını yenilemez.
-- Kütüphane Tümü, Oyunlar ve Araçlar olarak ayrılır. Başlığın altındaki sayaç seçili bölümün toplamını gösterir; Araçlar bölümünde sadece A–Z ve Z–A sıralaması gösterilir.
-- Kütüphane içindeki tür filtreleri kaldırıldı; Tümü/Oyunlar/Araçlar ve Sırala aynı satırda gösterilir. Bilinen Epic geliştirme araçları Araçlar'a, geri kalan kitaplık ürünleri Oyunlar'a alınır.
-- Tekrarlanan Epic kayıtları kütüphane ızgarasında tekilleştirilir; kütüphanedeyken Geri tuşu mağaza sekmesine döner.
-- Kütüphane A–Z, Z–A, oynanma süresi ve mevcut oyuncu modu bilgilerine göre sıralanabilir.
-- Sıralama veya filtre seçimi kütüphane listesini en başa alır.
-- Epic Games Store uygulama içi WebView'da açılır; ürün bağlantıları ve yeni pencereler aynı uygulama içi gezinme akışında açılır. Geri/ileri/ana sayfa/yenile kontrolleri ve yükleme hatasında yeniden deneme bulunur.
-- Sekmeler arası geçişte sayfalar yenilenmez. Aynı kütüphane sekmesine tekrar dokunmak kütüphaneyi yeniler; aynı mağaza sekmesine dokunmak ana sayfayı yeniler veya ürün sayfasındaysa ana mağazaya döner.
-- Mağazada Android geri tuşu önce WebView geçmişinde ilerler; geçmiş yoksa ürün sayfasından mağaza ana sayfasına döner.
-- Ayarlarda Türkçe, İngilizce, Almanca, İspanyolca ve Rusça dil seçenekleri; Sistem, Açık ve Koyu tema tercihleri.
-- Oyun kataloğu isteği seçilen dile göre yerelleştirilir. Türler dilden bağımsız kategori kimlikleriyle filtrelenip beş dilde çevrilir.
-- Uygulama oturumu Android Keystore ile şifrelenir. Gerekli olursa Epic access token yenilenir ve refresh token değişimi saklanır.
-- Ayarlardan güncelleme kontrol edilebilir. Uygulama, herkese açık GitHub deposundaki `updates.json` manifestini okur ve GitHub Release APK'sının SHA-256 özetini doğrular. Yayımlanan Release sonrasında GitHub Actions manifesti otomatik yeniler. Yayın kurulumu: `UPDATE_SERVER_SETUP.md`.
+## Uygulama
 
-## İlk giriş ve mağaza hesabı
+![EpicLibrary hesap, kütüphane ve mağaza akışı](docs/assets/epic-library-overview.svg)
 
-İlk bağlantıda kullanıcı Epic'in kendi giriş sayfasında oturum açar, authorization code değerini uygulamaya verir. Uygulama Epic hesap parolasını istemez veya kaydetmez. Sonraki açılışlarda saklanan oturumu kullanır; belirteç Epic tarafından iptal edilirse tekrar giriş gerekebilir.
+EpicLibrary, Epic hesabındaki oyunları ve araçları tek yerde listeler. Android sürümü mağaza, kütüphane ve ayarları sekmeler halinde sunar. iOS tarafında aynı projede SwiftUI uygulaması bulunur.
 
-Uygulamanın kütüphane oturumu ile mağaza sayfasının web oturumu ayrıdır. Mağaza WebView'ında ilk kez ayrıca giriş gerekebilir; çerezler cihazda saklanır. Ödeme sayfası Epic'in WebView davranışına bağlıdır ve gerçek cihazda doğrulanmalıdır.
+### Kütüphane
 
-## Veri sınırları
+- Tümü, Oyunlar ve Araçlar görünümleri; görünen kategoriye göre güncellenen sayaç.
+- A–Z ve Z–A sıralaması; Epic yanıtında süre bilgisi varsa süreye göre sıralama.
+- Yinelenen kayıtlar tekilleştirilir. Süre bilgisi yoksa süre etiketi gösterilmez.
+- Bilinen Epic/Unreal geliştirme araçları Araçlar'da görünür.
 
-Epic'in resmi kullanıcı kitaplığı API'si her oyun için oynanma süresi veya istek listesi fiyatlarını garanti etmez. Uygulama yalnızca Epic kaydında süre bilgisi varsa oyun kartında oynanma süresini gösterir. Oynanma süresine ve oyuncu moduna göre sıralamalar yalnızca ilgili bilgi Epic yanıtında mevcutsa kullanılabilir. Mağaza satın alma akışı Epic'in WebView ve ödeme sağlayıcısına bağlıdır; gerçek hesap ve cihazla doğrulanmalıdır.
+### Mağaza
 
-## iOS uygulaması
+- Epic Games Store uygulama içi web görünümünde açılır.
+- İleri/geri, ana sayfa ve yenile kontrolleri; yeni ürün pencereleri aynı gezinme alanında açılır.
+- Sekme değiştirince mağaza sayfası korunur. Satın alma işlemleri Epic'in kendi sayfasında tamamlanır.
 
-`ios/EpicLibraryIOS.xcodeproj` içinde Keychain oturumu, Epic mağazası WKWebView'ı ve seçili kategori sayacı olan SwiftUI uygulaması bulunur. GitHub Release'te iOS için Xcode kaynak ZIP'i yer alır. IPA burada üretilemez; bunun için macOS, Xcode ve Apple imzası gerekir. iOS kurulum ve dağıtım adımları [ios/README.md](ios/README.md) dosyasındadır.
+### Hesap ve görünüm
+
+- İlk bağlantıda Epic'in giriş sayfasında oturum açılır ve tek kullanımlık yetkilendirme kodu uygulamaya girilir. Uygulama Epic hesap parolasını istemez.
+- Android oturumu Android Keystore, iOS oturumu Apple Keychain ile cihazda saklanır. Mağaza web oturumu bu kütüphane oturumundan ayrıdır.
+- Türkçe, İngilizce, Almanca, İspanyolca ve Rusça arayüz; Sistem, Açık ve Koyu tema.
+- Android uygulama içi güncelleme kaynağındaki APK'yı indirir, SHA-256 özetini doğrular ve Android'in kurulum ekranını açar.
+
+## Platformlar
+
+![Android ve iOS özellikleri](docs/assets/epic-library-platforms.svg)
+
+| | Android | iOS |
+|---|---|---|
+| Uygulama | Kotlin + Jetpack Compose | SwiftUI |
+| En düşük sürüm | Android 8.0 (API 26) | iOS 16 |
+| Dağıtım | APK, [Releases](https://github.com/Punch1nello/epic-kutuphanesi/releases) sayfasında | Xcode kaynak projesi; imzalı IPA yayımlanmıyor |
+| Güncelleme | Manifest ve SHA-256 doğrulamalı APK akışı | Xcode, TestFlight veya App Store |
+
+## Android'i derleme
+
+Android Studio ve Android SDK 37 gerekir. Projede Gradle Wrapper bulunur; Gradle 9.4.1, Android Gradle Plugin 9.2.0 ve JDK 25 ayarları depoda tanımlıdır.
+
+~~~bash
+bash ./gradlew assembleDebug
+~~~
+
+Windows PowerShell'de:
+
+~~~powershell
+.\gradlew.bat assembleDebug
+~~~
+
+Debug APK şu konumda oluşur: app/build/outputs/apk/debug/app-debug.apk.
+
+Epic OAuth istemci değeri kaynak dosyaya yazılmaz. Derlemeden önce değeri kullanıcının ~/.gradle/gradle.properties dosyasına epicOAuthClientSecret=... olarak ekle veya EPIC_CLIENT_SECRET ortam değişkenini kullan. Değeri projeye, commit'e ya da paylaşılabilir bir dosyaya ekleme.
+
+## iOS'u derleme
+
+iOS uygulamasını derlemek için Mac ve Xcode gerekir. İlk kurulum, imzalama ve yerel OAuth ayarı için [iOS yönergelerine](ios/README.md) bak.
+
+## Kaynak yapısı
+
+- app/: Android uygulaması, arayüz, API, kimlik doğrulama ve güncelleme akışı.
+- ios/: SwiftUI uygulaması ve Xcode projesi.
+- docs/: mimari ve Android güncelleme sunucusu yönergeleri.
+- .github/workflows/update-manifest.yml: yayımlanan Android APK'sının SHA-256 bilgisini updates.json dosyasına işler.
+
+## Bilinen sınırlar
+
+Kütüphane/koleksiyon verileri Epic'in belgelenmemiş servis uçlarına dayanabilir; Epic bunları değiştirebilir. Epic her oyun için oynanma süresi sağlamaz. Ödeme akışını Epic'in WebView ve ödeme sağlayıcısı yönetir; uygulama kendi satın alma API'sini kullanmaz.
+
+Android/iOS'a derlenen OAuth istemci değeri uygulama paketinin içinden çıkarılabilir. Yerel yapılandırmada tutmak değeri kaynak deposundan ayırır, ikili dosyanın içinde gizlemez.

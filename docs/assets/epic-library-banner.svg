@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+<title id="title">EpicLibrary</title><desc id="desc">Epic oyun kütüphanesi için Android ve iOS uygulaması</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101526"/><stop offset=".55" stop-color="#171b2c"/><stop offset="1" stop-color="#27204a"/></linearGradient><linearGradient id="glow" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#8a6cff"/><stop offset="1" stop-color="#50d9ea"/></linearGradient></defs>
+<rect width="1280" height="360" rx="32" fill="url(#bg)"/><circle cx="1090" cy="65" r="220" fill="#8a6cff" opacity=".09"/><circle cx="1000" cy="320" r="190" fill="#50d9ea" opacity=".07"/>
+<g opacity=".18" stroke="#90a1d0"><path d="M0 60H1280M0 120H1280M0 180H1280M0 240H1280M0 300H1280"/><path d="M80 0V360M160 0V360M240 0V360M320 0V360"/></g>
+<rect x="74" y="85" width="190" height="190" rx="46" fill="#20283e" stroke="url(#glow)" stroke-width="4"/>
+<path d="M119 136h91a14 14 0 0 1 14 14v71a14 14 0 0 1-14 14h-91a14 14 0 0 1-14-14v-71a14 14 0 0 1 14-14z" fill="#152033" stroke="#7698cf" stroke-width="3"/>
+<path d="M126 156h76M126 173h76M126 190h76M126 207h76" stroke="#5bd8e7" stroke-width="4" stroke-linecap="round"/>
+<path d="M130 220c0-14 11-25 25-25h22c14 0 25 11 25 25v12l-14-9h-44l-14 9z" fill="url(#glow)"/><circle cx="156" cy="215" r="4" fill="#182039"/><circle cx="176" cy="215" r="4" fill="#182039"/><circle cx="195" cy="213" r="4" fill="#182039"/>
+<text x="310" y="153" fill="#f6f7ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="55" font-weight="800" letter-spacing="2">EPIC LIBRARY</text>
+<text x="314" y="204" fill="#b8c3df" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24">Oyun kütüphanen ve mağazan, cebinde.</text>
+<rect x="314" y="238" width="142" height="38" rx="19" fill="#292944"/><text x="385" y="263" text-anchor="middle" fill="#c6baff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">ANDROID</text>
+<rect x="468" y="238" width="88" height="38" rx="19" fill="#203b45"/><text x="512" y="263" text-anchor="middle" fill="#93e8ef" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">iOS</text>
+<text x="1190" y="324" text-anchor="end" fill="#8996b8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15">Kotlin · Compose · SwiftUI</text></svg>

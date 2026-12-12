@@ -5,6 +5,9 @@ plugins {
 
 val updateManifestUrl = providers.gradleProperty("epicUpdateManifestUrl").orNull.orEmpty()
 val escapedUpdateManifestUrl = updateManifestUrl.replace("\\", "\\\\").replace("\"", "\\\"")
+val epicOAuthClientSecret = providers.gradleProperty("epicOAuthClientSecret")
+    .orElse(providers.environmentVariable("EPIC_CLIENT_SECRET")).orNull.orEmpty()
+val escapedEpicOAuthClientSecret = epicOAuthClientSecret.replace("\\", "\\\\").replace("\"", "\\\"")
 
 android {
     namespace = "com.epiclibrary.mobile"
@@ -17,6 +20,7 @@ android {
         versionCode = 16
         versionName = "1.0.0"
         buildConfigField("String", "UPDATE_MANIFEST_URL", "\"$escapedUpdateManifestUrl\"")
+        buildConfigField("String", "EPIC_CLIENT_SECRET", "\"$escapedEpicOAuthClientSecret\"")
     }
 
     buildFeatures {
